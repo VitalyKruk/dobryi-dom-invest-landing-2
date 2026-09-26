@@ -1,8 +1,9 @@
 services:
-  # Лендинг: http://localhost:8090 (другой порт — LANDING_PORT=9000 docker compose up)
+  # Лендинг: http://127.0.0.1:8090 (другой порт — LANDING_PORT=9000 docker compose up).
+  # Публикуем только на IPv4: на Windows адрес [::1] может занимать WSL.
   landing:
     build: .
     image: dobryi-dom-invest-landing:latest
     ports:
-      - "${LANDING_PORT:-8090}:8080"
+      - "127.0.0.1:${LANDING_PORT:-8090}:8080"
     restart: unless-stopped

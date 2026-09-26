@@ -28,14 +28,27 @@ jobs:
       - name: Smoke-тест
         run: |
           set -e
-          curl -fsS http://localhost:8090/healthz
-          page=$(curl -fsS http://localhost:8090/)
+          curl -fsS http://127.0.0.1:8090/healthz
+          page=$(curl -fsS http://127.0.0.1:8090/)
           echo "$page" | grep -q 'data-block="hero"'
           echo "$page" | grep -q 'data-block="value"'
           echo "$page" | grep -q 'data-block="proof"'
-          curl -fsSI http://localhost:8090/ | grep -qi 'content-security-policy'
+          curl -fsSI http://127.0.0.1:8090/ | grep -qi 'content-security-policy'
           css=$(echo "$page" | grep -o '/assets/index-[^"]*\.css')
-          curl -fsSI "http://localhost:8090$css" | grep -qi 'immutable'
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8090/missing)" = 404
+          curl -fsSI "http://127.0.0.1:8090$css" | grep -qi 'immutable'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/missing)" = 404
       - if: always()
         run: docker compose logs && docker compose down
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: npm audit
+        run: npm audit --audit-level=high
+      - name: Trivy — зависимости, секреты, Dockerfile
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --exit-code 1 --scanners vuln,secret,misconfig --severity HIGH,CRITICAL /src
+      - name: Trivy — образ
+        run: |
+          docker build -t landing:scan .
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --exit-code 1 --severity HIGH,CRITICAL landing:scan
