@@ -13,19 +13,26 @@
 
 > **Перед рассылкой инвесторам.** Цифры (95 заявок, +32%, 33 питомца, 10 одобрено), партнёры и отзывы взяты из демо-данных MVP (`Dobruy dom/data/db.json`, `src/lib/seed.ts`). Замените их на фактические, а адрес — на настоящий (`INVEST_EMAIL` в [src/lead.ts](src/lead.ts)).
 
-## Запуск
+## Как открыть
+
+- **Быстрее всего:** двойной клик по [landing.html](landing.html) — один файл со встроенными стилями, шрифтом и скриптом, работает без сервера. Его можно отправить инвестору письмом.
+- **Через Docker:** `docker compose up -d --build` → **http://127.0.0.1:8090**.
+- ⚠️ Не открывайте `index.html` из корня двойным кликом — это исходник для Vite, без сервера он показывает пустую страницу.
+- На Windows используйте `127.0.0.1`, а не `localhost`: адрес `[::1]:8090` может занимать WSL (`wslrelay.exe`), и браузер покажет пустую страницу.
+
+## Разработка
 
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:5180
 npm test           # 18 тестов: блоки страницы, форма, валидация
-npm run build      # проверка типов + сборка в dist/
+npm run build      # проверка типов + сборка в dist/ + landing.html
 ```
 
 ### Docker
 
 ```bash
-docker compose up -d --build    # http://localhost:8090
+docker compose up -d --build    # http://127.0.0.1:8090
 ```
 
 Сборка образа прогоняет тесты — если они падают, образ не собирается. Раздаёт nginx без root (порт 8080 внутри) со строгой CSP, gzip и годовым кешем для `/assets/`. Проверка здоровья — `/healthz`. Другой порт: `LANDING_PORT=9000 docker compose up -d`.
@@ -36,4 +43,4 @@ Vite + TypeScript без фреймворка: весь контент — ст�
 
 ## CI
 
-[.github/workflows/ci.yml](.github/workflows/ci.yml): тесты и сборка, затем сборка Docker-образа и smoke-тест (все три блока, CSP, кеш, 404).
+[.github/workflows/ci.yml](.github/workflows/ci.yml): тесты и сборка; Docker-образ и smoke-тест (все три блока, CSP, кеш, 404); проверка уязвимостей — `npm audit` и Trivy (зависимости, секреты, Dockerfile, образ). Сборка падает при находках уровня HIGH/CRITICAL.
