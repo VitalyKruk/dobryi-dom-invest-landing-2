@@ -104,5 +104,28 @@ describe("форма заявки", () => {
     expect(open.mock.calls[0][0]).toMatch(/^mailto:/)
     expect(form.querySelector<HTMLElement>("#lead-done")!.hidden).toBe(false)
     expect(form.querySelector("#lead-email-err")!.textContent).toBe("")
+    const letter = form.querySelector("#lead-letter")!.textContent!
+    expect(letter).toContain("Кому: invest@dobryi-dom.ru")
+    expect(letter).toContain("Имя: Анна")
+  })
+
+  it("показывает письмо, даже если почтовая ссылка заблокирована", () => {
+    const { form, open, set, submit } = setup()
+    open.mockImplementation(() => {
+      throw new Error("blocked")
+    })
+    set("name", "Анна")
+    set("email", "anna@fund.ru")
+    expect(submit).not.toThrow()
+    expect(form.querySelector<HTMLElement>("#lead-done")!.hidden).toBe(false)
+    expect(form.querySelector("#lead-letter")!.textContent).toContain("anna@fund.ru")
+  })
+
+  it("не вставляет ввод пользователя как HTML", () => {
+    const { form, set, submit } = setup()
+    set("name", "<img src=x onerror=alert(1)>")
+    set("email", "anna@fund.ru")
+    submit()
+    expect(form.querySelector("#lead-letter img")).toBeNull()
   })
 })

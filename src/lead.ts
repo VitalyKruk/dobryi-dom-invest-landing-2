@@ -1,6 +1,7 @@
 /** Заявка инвестора: проверка полей и письмо, которое открывается в почтовом клиенте. */
 
 export const INVEST_EMAIL = "invest@dobryi-dom.ru"
+export const LEAD_SUBJECT = "Запрос инвест-презентации «Добрый дом»"
 
 export type Lead = { name: string; email: string; ticket: string }
 export type LeadErrors = Partial<Record<"name" | "email", string>>
@@ -18,9 +19,8 @@ export function validateLead(lead: Lead): LeadErrors {
   return errors
 }
 
-export function leadMailto(lead: Lead, to = INVEST_EMAIL): string {
-  const subject = "Запрос инвест-презентации «Добрый дом»"
-  const body = [
+export function leadLetter(lead: Lead): string {
+  return [
     "Здравствуйте!",
     "",
     "Пришлите, пожалуйста, инвест-презентацию «Добрый дом».",
@@ -29,5 +29,8 @@ export function leadMailto(lead: Lead, to = INVEST_EMAIL): string {
     `Email: ${lead.email.trim()}`,
     `Планируемый чек: ${lead.ticket || "пока не знаю"}`,
   ].join("\n")
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+export function leadMailto(lead: Lead, to = INVEST_EMAIL): string {
+  return `mailto:${to}?subject=${encodeURIComponent(LEAD_SUBJECT)}&body=${encodeURIComponent(leadLetter(lead))}`
 }

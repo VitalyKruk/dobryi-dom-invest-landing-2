@@ -25,8 +25,8 @@
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:5180
-npm test           # 18 тестов: блоки страницы, форма, валидация
-npm run build      # проверка типов + сборка в dist/ + landing.html
+npm test           # 20 тестов: блоки страницы, форма, валидация, защита от HTML-инъекций
+npm run build      # проверка типов + dist/ + landing.html + dist/artifact.html (для claude.ai)
 ```
 
 ### Docker

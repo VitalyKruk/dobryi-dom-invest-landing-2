@@ -143,9 +143,9 @@
               <dd data-count="23">23</dd>
             </div>
           </dl>
-          <p class="note">Источник: MVP «Добрый дом», демо-данные пилота за 14 недель.</p>
+          <p class="note">Источник: MVP «Добрый дом», демо-данные пилота за 14 недель. Партнёры и отзывы ниже — примеры из демо-версии.</p>
 
-          <h3 class="subhead">Партнёры пилота</h3>
+          <h3 class="subhead">Партнёры пилота <span class="tag">пример</span></h3>
           <ul class="partners" aria-label="Партнёры">
             <li>ВетКлиника «Айболит»</li>
             <li>Зоомагазин «Хвосты»</li>
@@ -154,7 +154,7 @@
             <li>Фонд «Лапа помощи»</li>
           </ul>
 
-          <h3 class="subhead">Что говорят семьи</h3>
+          <h3 class="subhead">Что говорят семьи <span class="tag">пример</span></h3>
           <div class="reviews">
             <figure class="review">
               <blockquote>
@@ -221,9 +221,11 @@
             </button>
             <p class="form__hint">Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанному email.</p>
             <div class="form__done" id="lead-done" role="status" hidden>
-              <strong>Спасибо! Письмо почти готово.</strong>
-              <span>Мы открыли ваш почтовый клиент — отправьте письмо, и презентация придёт в течение рабочего дня.
-                Не открылся? Напишите на <a data-mail></a>.</span>
+              <strong>Письмо готово — осталось отправить</strong>
+              <span>Отправьте этот текст на <a data-mail></a>. Если почтовая программа не открылась сама,
+                скопируйте текст кнопкой ниже.</span>
+              <pre class="form__letter" id="lead-letter" tabindex="0"></pre>
+              <button class="btn btn--ghost btn--sm" type="button" id="lead-copy">Скопировать письмо</button>
             </div>
           </form>
         </div>

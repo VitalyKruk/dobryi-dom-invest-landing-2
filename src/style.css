@@ -45,6 +45,25 @@
   }
 }
 
+/* Явный выбор тёмной темы (например, в просмотрщике) побеждает системную */
+:root[data-theme="dark"] {
+  --bg: #1c1a17;
+  --fg: #f1ece4;
+  --card: #26231f;
+  --muted: #2e2a25;
+  --muted-fg: #b5ada2;
+  --line: #3a352f;
+  --blue: #2b3a4a;
+  --blue-line: #45607d;
+  --blue-fg: #b9d0e8;
+  --tint: #212a33;
+  --ok-bg: #22362a;
+  --ok-fg: #a9d8a9;
+  --err: #ff8a80;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -203,7 +222,7 @@ a {
 /* ——— Шапка ——— */
 .header {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   z-index: 10;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
@@ -698,4 +717,31 @@ h1 mark {
   width: 0;
   height: 0;
   overflow: hidden;
+}
+
+.tag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.form__letter {
+  margin: 4px 0;
+  padding: 12px;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: 0.85rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 8px;
+}
+.form__done .btn {
+  justify-self: start;
 }

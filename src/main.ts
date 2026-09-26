@@ -1,6 +1,6 @@
 import "@fontsource-variable/nunito-sans"
 import "./style.css"
-import { INVEST_EMAIL, leadMailto, validateLead, type Lead } from "./lead"
+import { INVEST_EMAIL, LEAD_SUBJECT, leadLetter, leadMailto, validateLead, type Lead } from "./lead"
 
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true
 
@@ -68,8 +68,33 @@ export function initForm(form: HTMLFormElement | null, open: (url: string) => vo
       field(first).focus()
       return
     }
-    open(leadMailto(lead))
+    const letter = form.querySelector<HTMLElement>("#lead-letter")
+    if (letter) letter.textContent = `Кому: ${INVEST_EMAIL}
+Тема: ${LEAD_SUBJECT}
+
+${leadLetter(lead)}`
     form.querySelector<HTMLElement>("#lead-done")!.hidden = false
+    try {
+      open(leadMailto(lead))
+    } catch {
+      // Почтовая ссылка может быть заблокирована (например, в песочнице) — письмо уже показано на странице
+    }
+  })
+
+  const copy = form.querySelector<HTMLButtonElement>("#lead-copy")
+  copy?.addEventListener("click", () => {
+    const letter = form.querySelector<HTMLElement>("#lead-letter")
+    if (!letter) return
+    const selectText = () => {
+      const range = document.createRange()
+      range.selectNodeContents(letter)
+      const sel = window.getSelection()
+      sel?.removeAllRanges()
+      sel?.addRange(range)
+      copy.textContent = "Текст выделен — нажмите Ctrl+C"
+    }
+    if (!navigator.clipboard?.writeText) return selectText()
+    navigator.clipboard.writeText(letter.textContent ?? "").then(() => (copy.textContent = "Скопировано"), selectText)
   })
   ;(["name", "email"] as const).forEach((k) =>
     field(k).addEventListener("input", () => {
