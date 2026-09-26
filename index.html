@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Добрый дом — инвестиции в платформу для приютов</title>
+    <meta
+      name="description"
+      content="Добрый дом — готовая платформа для приютов кошек и собак: каталог, умный подбор, заявки и аналитика. Ищем инвесторов для запуска в первых приютах."
+    />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Добрый дом — платформа, которая находит животным дом" />
+    <meta property="og:description" content="Каталог, умный подбор, заявки и аналитика для приютов в одном продукте. MVP работает." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Перейти к содержимому</a>
+
+    <header class="header">
+      <div class="container header__row">
+        <a class="logo" href="#top" aria-label="Добрый дом — наверх">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#paw" /></svg>
+          </span>
+          <span>Добрый дом</span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="#value">Почему это выгодно</a>
+          <a href="#proof">Результаты</a>
+          <a href="#contact">Связаться</a>
+        </nav>
+        <a class="btn btn--primary btn--sm" href="#contact" data-cta="header">Презентация</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ 1. HERO: оффер + CTA ============ -->
+      <section class="hero" id="top" aria-labelledby="hero-title" data-block="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Pre-seed · SaaS для приютов животных</p>
+            <h1 id="hero-title">
+              Платформа, которая превращает заявки в&nbsp;<mark>пристройства</mark>
+            </h1>
+            <p class="lead">
+              «Добрый дом» объединяет для приюта каталог, умный подбор, заявки и аналитику в одном продукте.
+              MVP уже работает — ищем инвестора, чтобы запустить его в первых приютах.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#contact" data-cta="hero">
+                Получить инвест-презентацию
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#value">Почему это выгодно</a>
+            </div>
+            <ul class="hero__facts" aria-label="Коротко о продукте">
+              <li><strong>MVP</strong> в работе</li>
+              <li><strong>3</strong> роли: гость, волонтёр, админ</li>
+              <li><strong>1</strong> команда для развёртывания</li>
+            </ul>
+          </div>
+
+          <figure class="dash" aria-label="Фрагмент дашборда приюта: заявки по неделям">
+            <div class="dash__head">
+              <span class="dash__title">Заявки по неделям</span>
+              <span class="pill pill--up">+32%</span>
+            </div>
+            <div class="dash__bars" data-bars="5,6,5,6,6,4,9,8,9,9,8,8,7,5" role="img"
+              aria-label="Столбчатая диаграмма: от 4 до 9 заявок в неделю за 14 недель"></div>
+            <div class="dash__axis"><span>14 недель назад</span><span>сейчас</span></div>
+            <div class="dash__kpis">
+              <div><span class="kpi">95</span><span class="kpi__label">заявок</span></div>
+              <div><span class="kpi">33</span><span class="kpi__label">питомца в каталоге</span></div>
+              <div><span class="kpi">10</span><span class="kpi__label">одобрено</span></div>
+            </div>
+            <figcaption>Живой дашборд MVP на демо-данных пилота</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ 2. ЦЕННОСТЬ: 3 пункта ============ -->
+      <section class="section" id="value" aria-labelledby="value-title" data-block="value">
+        <div class="container">
+          <p class="eyebrow">Ценность</p>
+          <h2 id="value-title">Почему в «Добрый дом» стоит инвестировать</h2>
+          <ol class="values">
+            <li class="value">
+              <span class="value__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /><circle cx="19" cy="17" r="2" /></svg>
+              </span>
+              <h3>Продукт готов — не слайды</h3>
+              <p>
+                Каталог, многошаговая заявка, личный кабинет, админка и аналитика уже работают.
+                34 метода API, проверка прав на сервере, Docker и CI. Приют подключается за день, а не за квартал.
+              </p>
+            </li>
+            <li class="value">
+              <span class="value__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" /></svg>
+              </span>
+              <h3>Умный подбор снижает отказы</h3>
+              <p>
+                В пилоте половина заявок (47 из 95) заканчивалась отказом — чаще всего из-за несовместимости.
+                Подбор заранее отсекает неподходящие пары: дети, другие животные, жильё и опыт.
+              </p>
+            </li>
+            <li class="value">
+              <span class="value__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+              </span>
+              <h3>Данные, которых у приютов нет</h3>
+              <p>
+                Дашборд показывает воронку «подано → одобрено → дома», спрос по видам и причины отказов
+                и сам подсказывает, что исправить на неделе. Готовая отчётность для доноров и грантов.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 3. ДОКАЗАТЕЛЬСТВА / ДОВЕРИЕ ============ -->
+      <section class="section section--tint" id="proof" aria-labelledby="proof-title" data-block="proof">
+        <div class="container">
+          <p class="eyebrow">Доказательства</p>
+          <h2 id="proof-title">Цифры пилота и первые отзывы</h2>
+
+          <dl class="stats">
+            <div class="stat">
+              <dt>заявок за 14 недель</dt>
+              <dd data-count="95">95</dd>
+            </div>
+            <div class="stat">
+              <dt>рост потока заявок во второй половине пилота</dt>
+              <dd data-count="32" data-prefix="+" data-suffix="%">+32%</dd>
+            </div>
+            <div class="stat">
+              <dt>питомца в каталоге, по 21 параметру у каждого</dt>
+              <dd data-count="33">33</dd>
+            </div>
+            <div class="stat">
+              <dt>автотестов API проходят в CI</dt>
+              <dd data-count="23">23</dd>
+            </div>
+          </dl>
+          <p class="note">Источник: MVP «Добрый дом», демо-данные пилота за 14 недель.</p>
+
+          <h3 class="subhead">Партнёры пилота</h3>
+          <ul class="partners" aria-label="Партнёры">
+            <li>ВетКлиника «Айболит»</li>
+            <li>Зоомагазин «Хвосты»</li>
+            <li>Корм «Сытый нос»</li>
+            <li>Грумминг «Пушистик»</li>
+            <li>Фонд «Лапа помощи»</li>
+          </ul>
+
+          <h3 class="subhead">Что говорят семьи</h3>
+          <div class="reviews">
+            <figure class="review">
+              <blockquote>
+                «Шли „просто посмотреть“, уехали с Чарли. Заявка, знакомство — и через три дня он уже спал на нашем диване.»
+              </blockquote>
+              <figcaption><span class="avatar" aria-hidden="true">Н</span>Наталья и Чарли</figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>
+                «Лёва за неделю стал главным в доме. Волонтёры подробно рассказали про его привычки — адаптация прошла легко.»
+              </blockquote>
+              <figcaption><span class="avatar" aria-hidden="true">К</span>Семья Кравцовых</figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>
+                «Приют помог даже после усыновления — подсказали ветеринара и корм. Чувствуешь, что тебя не бросают.»
+              </blockquote>
+              <figcaption><span class="avatar" aria-hidden="true">О</span>Олег, хозяин Бони</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Финальный CTA + форма ============ -->
+      <section class="section" id="contact" aria-labelledby="contact-title" data-block="contact">
+        <div class="container contact">
+          <div>
+            <p class="eyebrow">Следующий шаг</p>
+            <h2 id="contact-title">Получите инвест-презентацию</h2>
+            <p class="lead">
+              Пришлём презентацию с моделью выручки, планом запуска и доступом к демо-стенду.
+              Отвечаем в течение одного рабочего дня.
+            </p>
+            <ul class="checks">
+              <li>Финансовая модель и unit-экономика</li>
+              <li>Демо-доступ к кабинету приюта</li>
+              <li>Встреча с основателем — 30 минут</li>
+            </ul>
+          </div>
+
+          <form class="form" id="lead-form" novalidate>
+            <div class="field">
+              <label for="lead-name">Имя</label>
+              <input id="lead-name" name="name" autocomplete="name" required aria-describedby="lead-name-err" />
+              <p class="field__err" id="lead-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="lead-email">Email</label>
+              <input id="lead-email" name="email" type="email" autocomplete="email" inputmode="email" required
+                aria-describedby="lead-email-err" />
+              <p class="field__err" id="lead-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="lead-ticket">Планируемый чек</label>
+              <select id="lead-ticket" name="ticket">
+                <option value="">Пока не знаю</option>
+                <option>до 1 млн ₽</option>
+                <option>1–5 млн ₽</option>
+                <option>от 5 млн ₽</option>
+              </select>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block" type="submit" data-cta="form">
+              Получить презентацию
+            </button>
+            <p class="form__hint">Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанному email.</p>
+            <div class="form__done" id="lead-done" role="status" hidden>
+              <strong>Спасибо! Письмо почти готово.</strong>
+              <span>Мы открыли ваш почтовый клиент — отправьте письмо, и презентация придёт в течение рабочего дня.
+                Не открылся? Напишите на <a data-mail></a>.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__row">
+        <span>© <span data-year>2026</span> «Добрый дом»</span>
+        <a data-mail></a>
+      </div>
+    </footer>
+
+    <svg class="sprite" width="0" height="0" aria-hidden="true">
+      <symbol id="paw" viewBox="0 0 24 24">
+        <ellipse cx="6" cy="9" rx="2.2" ry="2.8" /><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8" />
+        <ellipse cx="14" cy="5.5" rx="2.2" ry="2.8" /><ellipse cx="18" cy="9" rx="2.2" ry="2.8" />
+        <path d="M12 11c-3.2 0-6.5 4.2-6.5 6.8 0 1.8 1.4 2.7 3.1 2.7 1.3 0 2.2-.6 3.4-.6s2.1.6 3.4.6c1.7 0 3.1-.9 3.1-2.7C18.5 15.2 15.2 11 12 11Z" />
+      </symbol>
+    </svg>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

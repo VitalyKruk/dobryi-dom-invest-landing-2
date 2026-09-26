@@ -1,0 +1,8 @@
+services:
+  # Лендинг: http://localhost:8090 (другой порт — LANDING_PORT=9000 docker compose up)
+  landing:
+    build: .
+    image: dobryi-dom-invest-landing:latest
+    ports:
+      - "${LANDING_PORT:-8090}:8080"
+    restart: unless-stopped

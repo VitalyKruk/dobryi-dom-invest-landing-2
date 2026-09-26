@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker-smoke:
+    needs: test-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка и запуск образа
+        run: docker compose up -d --build --wait
+      - name: Smoke-тест
+        run: |
+          set -e
+          curl -fsS http://localhost:8090/healthz
+          page=$(curl -fsS http://localhost:8090/)
+          echo "$page" | grep -q 'data-block="hero"'
+          echo "$page" | grep -q 'data-block="value"'
+          echo "$page" | grep -q 'data-block="proof"'
+          curl -fsSI http://localhost:8090/ | grep -qi 'content-security-policy'
+          css=$(echo "$page" | grep -o '/assets/index-[^"]*\.css')
+          curl -fsSI "http://localhost:8090$css" | grep -qi 'immutable'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8090/missing)" = 404
+      - if: always()
+        run: docker compose logs && docker compose down
